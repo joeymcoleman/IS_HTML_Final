@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joseph M. Coleman | Movie Finder</title>
+    <link rel="icon" href="../assets/img/favicon.ico">
+    <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700|Muli:400,800" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/styles.css">
+    <link rel="stylesheet" href="../CSS/custom.css">
+    <style>
+        /* Override the resume theme's sidebar spacing for this page. */
+        body { padding: 0; }
+        .home-sidebar {
+            background: #142D4E;
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+        .home-sidebar img {
+            width: 145px;
+            height: 145px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 7px solid rgba(255,255,255,.2);
+            margin-bottom: 1.5rem;
+        }
+        .home-sidebar a {
+            display: block;
+            padding: .55rem;
+            color: #d2deee;
+            text-decoration: none;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .05rem;
+        }
+        .home-sidebar a:hover, .home-sidebar a[aria-current="page"] {
+            color: white;
+        }
+        .home-sidebar a[aria-current="page"] { text-decoration: underline; }
+        .home-main {
+            max-width: 1050px;
+            padding: 3rem 1.5rem;
+            margin: auto;
+        }
+        .home-main h1 { font-size: clamp(3rem, 8vw, 5.5rem); }
+        .eyebrow {
+            color: #142D4E;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            font-size: .8rem;
+        }
+        .finder-card {
+            background: white;
+            border: 1px solid #dce3ed;
+            border-radius: .75rem;
+            padding: clamp(1.25rem, 4vw, 2.5rem);
+            margin-top: 2rem;
+        }
+        .finder-card label { font-weight: 800; color: #161B29; }
+        .finder-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+            gap: 1rem;
+            margin-block: 1rem;
+        }
+        .finder-controls select { margin-top: .5rem; }
+        .finder-button {
+            background: #142D4E;
+            border: 0;
+            color: white;
+            padding: .9rem 1.3rem;
+            border-radius: .4rem;
+            font-weight: 800;
+        }
+        .finder-button:hover { background: #ac1717; }
+        .finder-result {
+            background: #eef2f8;
+            border-left: 4px solid #142D4E;
+            padding: 1.5rem;
+            border-radius: .4rem;
+            margin-top: 1.5rem;
+        }
+        .finder-result h2 { font-size: 2.5rem; margin-bottom: .5rem; }
+        .finder-result p:last-child { margin-bottom: 0; }
+        .home-footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #dce3ed;
+        }
+        @media (min-width: 992px) {
+            .home-sidebar {
+                position: fixed;
+                inset: 0 auto 0 0;
+                width: 17rem;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+            .home-main {
+                margin-left: 17rem;
+                padding: 5rem 3rem;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+        }
+        @media (max-width: 991px) {
+            .home-sidebar img { display: none; }
+            .home-sidebar { padding: 1rem; }
+            .home-sidebar nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+        }
+    </style>
+</head>
+<body>
+    <aside class="home-sidebar">
+        <img src="../assets/img/linkedinphoto.jpeg" alt="Joseph Coleman">
+        <nav aria-label="Main navigation">
+            <a href="home.html" aria-current="page">Movie Finder</a>
+            <a href="../index.html">Resume</a>
+            <a href="movies.html">Movies</a>
+        </nav>
+    </aside>
+
+    <main class="home-main">
+        <p class="eyebrow">Joey's Film Collection</p>
+        <h1>Find Your Next <span class="text-primary">Movie</span></h1>
+        <p class="lead">Not sure what to watch tonight? Choose a category and a mood, and let my personal movie collection decide for you.</p>
+
+        <div class="finder-card">
+            <h2 class="h3">What are you in the mood for?</h2>
+            <form id="movie-form">
+                <div class="finder-controls">
+                    <div>
+                        <label for="category">Movie category</label>
+                        <select id="category" class="form-select">
+                            <option value="any">Surprise me</option>
+                            <option value="Foreign Films">Foreign Films</option>
+                            <option value="Artistic">Artistic</option>
+                            <option value="Enjoyment Only">Enjoyment Only</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="mood">Your mood</label>
+                        <select id="mood" class="form-select">
+                            <option value="any">Anything goes</option>
+                            <option value="thoughtful">Something thoughtful</option>
+                            <option value="adventure">An adventure</option>
+                            <option value="intense">Something intense</option>
+                            <option value="wonder">A sense of wonder</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="finder-button">Recommend a Movie &rarr;</button>
+            </form>
+
+            <div class="finder-result" id="result" aria-live="polite">
+                <p class="eyebrow">Your Recommendation</p>
+                <h2 id="movie-title">The choice is yours.</h2>
+                <p id="movie-detail">Pick your preferences and press the button to discover a film.</p>
+            </div>
+            <noscript>Please enable JavaScript to generate a recommendation.</noscript>
+        </div>
+
+        <div class="home-footer">
+            <a href="movies.html">Explore my complete movie list &rarr;</a>
+        </div>
+    </main>
+
+    <script>
+        // Each movie belongs to a category from my movie page.
+        const movies = [
+            { title: "Medianeras", year: 2011, category: "Foreign Films", moods: ["thoughtful"], reason: "An introspective pick for a quiet, thoughtful movie night." },
+            { title: "Godzilla Minus One", year: 2023, category: "Foreign Films", moods: ["intense", "wonder"], reason: "A dramatic choice when you want spectacle and intensity." },
+            { title: "El Espíritu de la Colmena", year: 1973, category: "Foreign Films", moods: ["thoughtful", "wonder"], reason: "A contemplative pick for an evening of artistic cinema." },
+            { title: "The Odyssey", year: 2026, category: "Artistic", moods: ["adventure", "wonder"], reason: "A mythic adventure for when you want something epic." },
+            { title: "Dune: Part One", year: 2021, category: "Artistic", moods: ["adventure", "intense", "wonder"], reason: "A grand sci-fi choice for an immersive movie night." },
+            { title: "2001: A Space Odyssey", year: 1968, category: "Artistic", moods: ["thoughtful", "wonder"], reason: "A visually imaginative film for a reflective mood." },
+            { title: "Indiana Jones: Raiders of the Lost Ark", year: 1981, category: "Enjoyment Only", moods: ["adventure", "intense"], reason: "A classic adventure for an entertaining evening." },
+            { title: "Interstellar", year: 2014, category: "Enjoyment Only", moods: ["thoughtful", "wonder"], reason: "An emotional sci-fi choice for a sense of wonder." },
+            { title: "Skyfall", year: 2012, category: "Enjoyment Only", moods: ["adventure", "intense"], reason: "A stylish spy adventure for an exciting movie night." }
+        ];
+
+        let lastMovie = null;
+
+        document.getElementById("movie-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const category = document.getElementById("category").value;
+            const mood = document.getElementById("mood").value;
+            const title = document.getElementById("movie-title");
+            const detail = document.getElementById("movie-detail");
+
+            // Select only movies that match both preferences.
+            const matches = movies.filter(movie =>
+                (category === "any" || movie.category === category) &&
+                (mood === "any" || movie.moods.includes(mood))
+            );
+
+            if (matches.length === 0) {
+                title.textContent = "No exact match";
+                detail.textContent = "Try a different mood or choose Surprise me to explore more options.";
+                return;
+            }
+
+            // Avoid immediately repeating a movie when alternatives exist.
+            const choices = matches.length > 1 ? matches.filter(movie => movie !== lastMovie) : matches;
+            const recommendation = choices[Math.floor(Math.random() * choices.length)];
+            lastMovie = recommendation;
+
+            title.textContent = recommendation.title + " (" + recommendation.year + ")";
+            detail.textContent = recommendation.category + " · " + recommendation.reason;
+        });
+    </script>
+</body>
+</html>

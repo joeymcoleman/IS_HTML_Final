@@ -1,0 +1,61 @@
+/* Custom Color Palette */
+
+:root {
+    --bs-primary: #142D4E;
+    --bs-primary-rgb: 20, 45, 78;
+    --bs-link-color: #142D4E;
+    --bs-link-hover-color:#ac1717;
+    --bs-body-bg: #F8FAFF;
+}
+
+/* Body Text */
+body {
+    color: #515C70;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    color: #161B29;
+}
+
+/* Social Media Icons */
+.social-icons .social-icon {
+    background-color: #273B58;
+}
+
+/* Social Media Hover Color */
+.social-icons .social-icon:hover {
+    background-color: #ac1717;
+}
+
+/* Hamburger Navigation Menu */
+
+.page-menu {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1031;
+}
+
+.page-menu .btn {
+    background-color: #142D4E;
+    color: white;
+    border: none;
+    font-size: 24px;
+}
+
+.page-menu .btn:hover {
+    background-color: #ac1717;
+}
+
+.page-menu .dropdown-item:hover {
+    background-color: #ac1717;
+    color: white;
+}
+
+/* Avoid overlapping the mobile resume navbar */
+@media (max-width: 991px) {
+    .page-menu {
+        top: 70px;
+    }
+}

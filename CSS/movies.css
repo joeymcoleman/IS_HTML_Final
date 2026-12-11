@@ -1,0 +1,153 @@
+body {
+    background-image: url(../assets/img/theaterbackground.avif);
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+
+    color: #F5F5F0;
+    font-family: Arial, sans-serif;
+    padding: 40px;
+    line-height: 1.7;
+}
+
+h1 {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 48px;
+    color: #D4AF37;
+    letter-spacing: 2px;
+}
+
+.listbox{
+width: 100%;
+    max-width: 440px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background-color: rgba(20, 20, 20, 0.82);
+}
+
+ul {
+    list-style-type: none;}
+
+.topnav {
+    background-color: #520B15;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 30px;
+}
+
+.topnav a {
+    color: white;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.topnav a:hover {
+    color: #D4AF37;
+}
+
+.topnav a.active {
+    color: #D4AF37;
+}
+
+.trailer-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.trailer-video {
+    flex: 2 1 400px;
+    min-width: 0;
+    max-width: 700px;
+}
+
+.trailer-video iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
+.movieposter {
+    flex: 1 1 220px;
+    width: 100%;
+    max-width: 350px;
+    min-width: 0;
+    height: auto;
+    border-radius: 8px;
+    margin-left: auto;
+}
+
+
+.tableauchart {
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    text-align: center;
+}
+    
+
+.tableauchart h2 {
+    color: #D4AF37;
+}
+
+/* Keep content readable and prevent overflow on small screens. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: clamp(16px, 4vw, 40px);
+}
+
+h2 {
+    font-family: Georgia, serif;
+    color: #D4AF37;
+}
+
+ul {
+    padding-left: 0;
+}
+
+.topnav {
+    flex-wrap: wrap;
+}
+
+.tableauchart {
+    overflow: hidden;
+}
+
+.tableauPlaceholder {
+    width: 100%;
+}
+
+.tableauPlaceholder img {
+    max-width: 100%;
+}
+
+a {
+    color: #F1D786;
+}
+
+.back-to-top {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+@media (max-width: 700px) {
+    h1 { font-size: 2.2rem; }
+    .topnav { justify-content: center; gap: 15px; }
+    .movieposter { margin: 0 auto; }
+    .tableauchart { padding: 12px; }
+}
